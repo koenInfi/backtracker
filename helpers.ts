@@ -43,7 +43,7 @@ function isEnemyInRange(me: TankState, enemy: TankScanEvent): boolean {
   return distance <= 500;
 }
 
-function aimSlightlyInFrontOfEnemy(
+function aimAtEnemy(
   me: TankState,
   enemy: TankScanEvent,
 ): RotateTurretCommand {
@@ -67,7 +67,7 @@ export function fireOrAim(
     return new RotateTurretCommand(7);
   }
 
-  const aimCommand = aimSlightlyInFrontOfEnemy(myTank, closestEnemy);
+  const aimCommand = aimAtEnemy(myTank, closestEnemy);
   const canFire = myTank.GunEnergy.Value >= myTank.GunEnergy.Max;
 
   if (canFire) {
